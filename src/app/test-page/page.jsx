@@ -31,9 +31,22 @@ export default function Testpage() {
 
   const decreamentByOne = () => {
     setCount((prevCount) => {
+      if (prevCount === 0) return 0;
       return prevCount - 1;
     });
   };
+
+  useEffect(() => {
+    const countInStorage = JSON.parse(localStorage.getItem("count"));
+    if (countInStorage === null) return;
+    if (countInStorage == 0) return;
+
+    setCount(JSON.parse(countInStorage));
+  }, []);
+
+  useEffect(() => {
+    localStorage.setItem("count", JSON.stringify(count));
+  }, [count]);
 
   return (
     <main className={styles.mainCont}>
