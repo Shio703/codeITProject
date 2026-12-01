@@ -1,22 +1,14 @@
-import { readFile } from "node:fs/promises";
+import readData from "./readData";
 
-export async function getAllProductData(category) {
+export async function getAllProductData(category, id) {
   try {
-    const fileContent = await readFile(
-      new URL("../products/db.json", import.meta.url),
-      {
-        encoding: "utf-8",
-      },
-    );
+    const productData = await readData();
 
-    const parsedData = JSON.parse(fileContent);
-
-    console.log("cat:", category);
-    if (category === "undefined" || category === undefined) {
-      return parsedData;
+    if (category === "undefined" || category === undefined || category === null) {
+      return productData;
     }
 
-    return parsedData.filter((product) => {
+    return productData.filter((product) => {
       return product.category.includes(category.trim());
     });
   } catch (err) {
