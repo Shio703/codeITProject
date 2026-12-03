@@ -1,8 +1,10 @@
 import styles from "./page.module.css";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProduct } from "@/lib/products/fakeStoreApi";
-export const instant = false;
 import Image from "next/image";
+
+export const instant = false;
 
 const ProductPage = async ({ params }) => {
   const { id } = await params;
@@ -12,9 +14,13 @@ const ProductPage = async ({ params }) => {
   if (!product) notFound();
 
   const { title, description, price, image } = product;
+  const rating = product.rating?.rate;
 
   return (
     <main className={styles.mainCont}>
+      <Link href="/products" className={styles.backLink}>
+        <span aria-hidden="true">←</span> Back to the collection
+      </Link>
       <div className={styles.productCont}>
         <div className={styles.imgCont}>
           <Image
@@ -27,9 +33,21 @@ const ProductPage = async ({ params }) => {
           />
         </div>
         <div className={styles.productInfoCont}>
-          <h2>{title}</h2>
-          <p>{description}</p>
-          <span>{price + "₾"}</span>
+          <p className={styles.eyebrow}>{product.category}</p>
+          <h1>{title}</h1>
+          {rating && (
+            <p className={styles.rating}>
+              <span aria-hidden="true">★</span> {rating} / 5
+              <span className={styles.reviewCount}>
+                ({product.rating.count} reviews)
+              </span>
+            </p>
+          )}
+          <p className={styles.description}>{description}</p>
+          <div className={styles.purchaseRow}>
+            <span className={styles.price}>${Number(price).toFixed(2)}</span>
+            <span className={styles.availability}>In the collection</span>
+          </div>
         </div>
       </div>
     </main>
