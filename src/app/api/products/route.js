@@ -1,8 +1,11 @@
 import { NextResponse } from "next/server";
 import { getAllProductData } from "@/lib/utils/getProductData";
+import createProduct from "@/lib/utils/createProduct";
+import editProduct from "@/lib/utils/editProduct";
+import deleteProduct from "@/lib/utils/deleteProduct";
+import validator from "@/lib/utils/validator";
 
 export async function GET(req) {
-  // console.log("new req:", req);
   const searchParams = req.nextUrl.searchParams;
   const param = searchParams.get("category");
 
@@ -15,17 +18,47 @@ export async function GET(req) {
 }
 
 export async function POST(req) {
-  // console.log(await req.json());
-  return NextResponse.json(
-    { message: "resource created", code: 201 },
-    { status: 201 },
-  );
+  try {
+    const newProductData = await req.json();
+
+    validator({ ...newProductData });
+
+    const result = await createProduct({ ...newProductData });
+
+    return NextResponse.json(result, { status: 201 });
+  } catch (error) {
+    console.log(error);
+    return NextResponse.json({ message: error.message }, { status: 400 });
+  }
 }
 
-export function DELETE(req) {
-  return NextResponse.json({ message: "Resource Deleted" }, { status: 204 });
+export async function DELETE(req) {
+  const searchParams = req.nextUrl.searchParams;
+  const id = Number(searchParams.get("id"));
+  try {
+    const result = await deleteProduct(id);
+
+    return NextResponse.json(result, { status: 410 });
+  } catch (error) {
+    return NextResponse.json({ message: error.message }, { status: 500 });
+  }
 }
 
-export function PUT(req) {
-  return NextResponse.json({ message: "Resource Updated" });
+export async function PUT(req) {
+  try {
+    const { id, title, description, category, price, image } = await req.json();
+    validator({ title, description, category, price, image });
+
+    const result = await editProduct(id, {
+      title,
+      description,
+      category,
+      price,
+      image,
+    });
+
+    return NextResponse.json(result, { status: 201 });
+  } catch (error) {
+    return NextResponse.json({ message: error.message }, { status: 400 });
+  }
 }

@@ -1,12 +1,9 @@
 import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 
 const readData = async () => {
-  const fileContent = await readFile(
-    new URL("../products/db.json", import.meta.url),
-    {
-      encoding: "utf-8",
-    },
-  );
+  const dbPath = join(process.cwd(), "src", "lib", "products", "db.json");
+  const fileContent = await readFile(dbPath, "utf-8");
   return JSON.parse(fileContent);
 };
 export default readData;
