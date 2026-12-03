@@ -6,15 +6,16 @@ import Image from "next/image";
 const ProductPage = async ({ params }) => {
   const { id } = await params;
 
-  const response = await fetch(`https://fakestoreapi.com/products/${id}`);
+  const response = await fetch(`http://localhost:3000/api/products/${id}`);
   const { title, description, price, image } = await response.json();
+  const isImgOk = await fetch(image);
 
   return (
     <main className={styles.mainCont}>
       <div className={styles.productCont}>
         <div className={styles.imgCont}>
           <Image
-            src={image ? image : "/image-placeholder.png"}
+            src={isImgOk.ok ? image : "/image-placeholder.png"}
             alt={title}
             width={400}
             height={300}
