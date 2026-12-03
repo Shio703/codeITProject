@@ -37,11 +37,16 @@ export default function Testpage() {
   };
 
   useEffect(() => {
-    const countInStorage = JSON.parse(localStorage.getItem("count"));
-    if (countInStorage === null) return;
-    if (countInStorage == 0) return;
+    let countInStorage;
+    try {
+      countInStorage = JSON.parse(localStorage.getItem("count"));
+    } catch {
+      return;
+    }
+    if (!Number.isInteger(countInStorage) || countInStorage <= 0) return;
 
-    setCount(JSON.parse(countInStorage));
+    const timeoutId = window.setTimeout(() => setCount(countInStorage), 0);
+    return () => window.clearTimeout(timeoutId);
   }, []);
 
   useEffect(() => {

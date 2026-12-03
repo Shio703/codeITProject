@@ -1,41 +1,19 @@
-import React, { Suspense } from "react";
 import styles from "./page.module.css";
 import ProductCard from "@/components/ProductCard/ProductCard";
+import { getProducts } from "@/lib/products/fakeStoreApi";
 
 export const instant = false;
-const ProductPage = async ({ params, searchParams }) => {
-  // "use cache";
-  // query parameter:
-  // ?category=ელექტრო
+const ProductPage = async ({ searchParams }) => {
   const { category } = await searchParams;
-  const { id } = await params;
-  // ჩვენი api:
-  // http://localhost:3000/api/products?category=${category}
-
-  // სერვერის მხარეს fetching:
-  const products = await fetch("https://fakestoreapi.com/products");
-  const parsedData = await products.json();
-
-  // console.log(parsedData[0]);
-
-  //client-ის მხარის fetching:
-  // const [products, setProducts] = useState(null);
-
-  // const getData = async () => {
-  //   const data = await fetch("https://fakestoreapi.com/products");
-  //   const parsedData = await data.json();
-  //   setProducts(parsedData);
-  // };
-
-  // useEffect(() => {
-  //   getData();
-  // }, []);
+  const products = await getProducts(
+    typeof category === "string" ? category : undefined,
+  );
 
   return (
     <main className={styles.mainCont}>
       <h1>Product List:</h1>
       <div className={styles.productListCont}>
-        {parsedData?.map((product, index, array) => {
+        {products.map((product) => {
           return (
             <ProductCard
               key={product.id}
