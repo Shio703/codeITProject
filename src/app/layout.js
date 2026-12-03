@@ -31,6 +31,14 @@ const linksArray = [
     title: "Test page",
     path: "/test-page",
   },
+  {
+    title: "Todo App",
+    path: "/todo",
+  },
+  {
+    title: "Products",
+    path: "/products",
+  },
 ];
 
 export default function RootLayout({ children }) {
