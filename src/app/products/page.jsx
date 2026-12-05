@@ -1,8 +1,16 @@
-import React, { Suspense } from "react";
 import styles from "./page.module.css";
+import Link from "next/link";
 import ProductCard from "@/components/ProductCard/ProductCard";
+import { getProducts } from "@/lib/products/fakeStoreApi";
 
 export const instant = false;
+const categories = [
+  { label: "All pieces", value: "" },
+  { label: "Jewelry", value: "jewelery" },
+  { label: "Electronics", value: "electronics" },
+  { label: "Men's clothing", value: "men's clothing" },
+  { label: "Women's clothing", value: "women's clothing" },
+];
 const ProductPage = async ({ params, searchParams }) => {
   // "use cache";
   // query parameter:
@@ -15,36 +23,63 @@ const ProductPage = async ({ params, searchParams }) => {
   const products = await fetch(`http://localhost:3000/api/products?category=${category}`);
   const parsedData = await products.json();
 
-  // console.log(parsedData[0]);
-
-  //client-ის მხარის fetching:
-  // const [products, setProducts] = useState(null);
-
-  // const getData = async () => {
-  //   const data = await fetch("https://fakestoreapi.com/products");
-  //   const parsedData = await data.json();
-  //   setProducts(parsedData);
-  // };
-
-  // useEffect(() => {
-  //   getData();
-  // }, []);
+const ProductPage = async ({ searchParams }) => {
+  const { category } = await searchParams;
+  const activeCategory = typeof category === "string" ? category : "";
+  const products = await getProducts(activeCategory || undefined);
 
   return (
     <main className={styles.mainCont}>
-      <h1>Product List:</h1>
-      <div className={styles.productListCont}>
-        {parsedData?.map((product, index, array) => {
+      <header className={styles.intro}>
+        <div>
+          <p className={styles.eyebrow}>CODEIT / THE COLLECTION</p>
+          <h1>Good things, picked well.</h1>
+          <p className={styles.introCopy}>
+            Useful finds and everyday favorites, gathered in one place.
+          </p>
+        </div>
+        <p className={styles.itemCount}>
+          <strong>{products.length.toString().padStart(2, "0")}</strong>
+          <span>{products.length === 1 ? "piece" : "pieces"}</span>
+        </p>
+      </header>
+
+      <nav className={styles.categoryNav} aria-label="Filter products by category">
+        {categories.map((item) => {
+          const href = item.value
+            ? `/products?category=${encodeURIComponent(item.value)}`
+            : "/products";
+
           return (
+            <Link
+              key={item.label}
+              href={href}
+              className={`${styles.categoryLink} ${
+                activeCategory === item.value ? styles.activeCategory : ""
+              }`}
+              aria-current={activeCategory === item.value ? "page" : undefined}
+            >
+              {item.label}
+            </Link>
+          );
+        })}
+      </nav>
+
+      <div className={styles.productListCont}>
+        {products.length > 0 ? (
+          products.map((product) => (
             <ProductCard
               key={product.id}
               title={product.title}
               id={product.id}
               imageUrl={product.image}
               price={product.price}
+              category={product.category}
             />
-          );
-        })}
+          ))
+        ) : (
+          <p className={styles.emptyState}>No pieces in this category yet.</p>
+        )}
       </div>
     </main>
   );

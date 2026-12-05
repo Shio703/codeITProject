@@ -1,32 +1,27 @@
-"use client";
-import React, { useState } from "react";
 import styles from "./ProductCard.module.css";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 
-const ProductCard = ({ title, id, imageUrl, price }) => {
-  const router = useRouter();
-  const [loadError, setLoadError] = useState(false);
-
+const ProductCard = ({ title, id, imageUrl, price, category }) => {
   return (
-    <div
-      className={styles.productCard}
-      onClick={() => router.push(`/products/${id}`)}
-    >
-      <Image
-        src={loadError ? "/image-placeholder.png" : imageUrl}
-        alt="Product Image"
-        width={250}
-        height={300}
-        loading="eager"
-        className={styles.productImage}
-        onError={() => setLoadError(true)}
-      />
-      <div className={styles.infoCont}>
-        <h3>{title}</h3>
-        <span>{price + "₾"}</span>
-      </div>
-    </div>
+    <Link href={`/products/${id}`} className={styles.productCard}>
+      <span className={styles.imageWrap}>
+        <Image
+          src={imageUrl}
+          alt={title}
+          width={600}
+          height={520}
+          sizes="(max-width: 460px) 100vw, (max-width: 720px) 50vw, (max-width: 1000px) 33vw, 25vw"
+          className={styles.productImage}
+        />
+        <span className={styles.categoryTag}>{category}</span>
+      </span>
+      <span className={styles.infoCont}>
+        <span className={styles.productTitle}>{title}</span>
+        <span className={styles.price}>${Number(price).toFixed(2)}</span>
+      </span>
+      <span className={styles.cardAction} aria-hidden="true">View piece <span>↗</span></span>
+    </Link>
   );
 };
 

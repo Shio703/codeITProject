@@ -1,12 +1,11 @@
 "use client";
 import React from "react";
 
-function Error({ error, retry }) {
-  console.log(error);
+function Error({ error, reset }) {
   return (
     <div className="errorCont">
       <h2>{error.message}</h2>
-      <button onClick={() => retry()}>Click To retry</button>
+      <button onClick={reset}>Click To retry</button>
     </div>
   );
 }
