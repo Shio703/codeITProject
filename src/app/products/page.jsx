@@ -11,6 +11,17 @@ const categories = [
   { label: "Men's clothing", value: "men's clothing" },
   { label: "Women's clothing", value: "women's clothing" },
 ];
+const ProductPage = async ({ params, searchParams }) => {
+  // "use cache";
+  // query parameter:
+  // ?category=ელექტრო
+  const { category } = await searchParams;
+  // ჩვენი api:
+  // http://localhost:3000/api/products?category=${category}
+
+  // სერვერის მხარეს fetching:
+  const products = await fetch(`http://localhost:3000/api/products?category=${category}`);
+  const parsedData = await products.json();
 
 const ProductPage = async ({ searchParams }) => {
   const { category } = await searchParams;
