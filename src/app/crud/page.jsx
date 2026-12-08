@@ -6,17 +6,37 @@ const Crud = () => {
   const [title, setTitle] = useState("");
   const [description, setdescription] = useState("");
   const [category, setCategory] = useState("");
-  const [price, setPrice] = useState(0);
+  const [price, setPrice] = useState("");
   const [image, setImage] = useState("");
-  const [id, setId] = useState(null);
+  const [id, setId] = useState("");
 
   const createProduct = async () => {
     const response = await fetch("http://localhost:3000/api/products", {
-      method: "PUT",
+      method: "POST",
       body: JSON.stringify({ title, description, category, price, image, id }),
     });
 
-    console.log(await response.json());
+    const finalResponseFromApi = await response.json();
+    console.log(finalResponseFromApi);
+  };
+
+  const updateProduct = async () => {
+    const response = await fetch("http://localhost:3000/api/products", {
+      method: "PUT",
+      body: JSON.stringify({ id, title, description, category, price, image }),
+    });
+
+    const finalResponseFromApi = await response.json();
+    console.log(finalResponseFromApi);
+  };
+
+  const deleteProduct = async () => {
+    const response = await fetch(`http://localhost:3000/api/products?id=${id}`, {
+      method: "DELETE"
+    });
+
+    const finalResponseFromApi = await response.json();
+    console.log(finalResponseFromApi);
   };
 
   const submitProduct = async () => {
@@ -24,7 +44,7 @@ const Crud = () => {
     setTitle("");
     setCategory("");
     setImage("");
-    setPrice(0);
+    setPrice("");
   };
 
   return (
@@ -54,7 +74,7 @@ const Crud = () => {
       />
       <input
         value={price}
-        type="number"
+        type="text"
         name="price"
         placeholder="price"
         onChange={(e) => setPrice(Number(e.target.value))}
@@ -75,6 +95,12 @@ const Crud = () => {
       />
       <button className={styles.btn} onClick={submitProduct}>
         Submit new Product
+      </button>
+      <button className={styles.btn} onClick={updateProduct}>
+        Update Specific Product
+      </button>
+      <button className={styles.btn} onClick={deleteProduct}>
+        Delete Specific Product
       </button>
     </main>
   );

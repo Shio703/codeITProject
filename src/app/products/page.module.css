@@ -3,6 +3,7 @@
   width: 100%;
   display: flex;
   flex-direction: column;
+  margin: 0 auto;
   h1 {
     text-align: center;
   }
