@@ -6,14 +6,14 @@ const Crud = () => {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [category, setCategory] = useState("");
-  const [price, setPrice] = useState("");
+  const [productPrice, setProductPrice] = useState("");
   const [image, setImage] = useState("");
   const [id, setId] = useState("");
 
   const createProduct = async () => {
     const response = await fetch("http://localhost:3000/api/products", {
       method: "POST",
-      body: JSON.stringify({ title, description, category, price, image, id }),
+      body: JSON.stringify({ title, description, category, productPrice, image, id }),
     });
 
     const finalResponseFromApi = await response.json();
@@ -23,7 +23,7 @@ const Crud = () => {
   const updateProduct = async () => {
     const response = await fetch("http://localhost:3000/api/products", {
       method: "PUT",
-      body: JSON.stringify({ id, title, description, category, price, image }),
+      body: JSON.stringify({ id, title, description, category, productPrice, image }),
     });
 
     const finalResponseFromApi = await response.json();
@@ -45,7 +45,7 @@ const Crud = () => {
     setDescription("");
     setCategory("");
     setImage("");
-    setPrice("");
+    setProductPrice("");
   };
 
   return (
@@ -74,11 +74,11 @@ const Crud = () => {
         onChange={(e) => setCategory(e.target.value)}
       />
       <input
-        value={price}
+        value={productPrice}
         type="text"
-        name="price"
-        placeholder="price"
-        onChange={(e) => setPrice(Number(e.target.value))}
+        name="productPrice"
+        placeholder="productPrice"
+        onChange={(e) => setProductPrice(Number(e.target.value))}
       />
       <input
         value={image}
