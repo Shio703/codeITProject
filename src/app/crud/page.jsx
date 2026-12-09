@@ -4,7 +4,7 @@ import styles from "./page.module.css";
 
 const Crud = () => {
   const [title, setTitle] = useState("");
-  const [description, setdescription] = useState("");
+  const [description, setDescription] = useState("");
   const [category, setCategory] = useState("");
   const [price, setPrice] = useState("");
   const [image, setImage] = useState("");
@@ -42,6 +42,7 @@ const Crud = () => {
   const submitProduct = async () => {
     await createProduct();
     setTitle("");
+    setDescription("");
     setCategory("");
     setImage("");
     setPrice("");
@@ -63,7 +64,7 @@ const Crud = () => {
         type="text"
         name="product description"
         placeholder="description"
-        onChange={(e) => setdescription(e.target.value)}
+        onChange={(e) => setDescription(e.target.value)}
       />
       <input
         value={category}
