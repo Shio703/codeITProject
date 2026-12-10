@@ -11,11 +11,12 @@ export async function GET(req) {
     const param = searchParams.get("category");
 
     const products = await getAllProductData(param);
+    if (products.length === 0) throw new Error(`Nothing ${!param || param === "undefined" ? "to see:(" : `for ${param}`}`);
 
-    return NextResponse.json(products, {
-      headers: { "Content-Type": "application/json" },
-      status: 200,
-    });
+      return NextResponse.json(products, {
+        headers: { "Content-Type": "application/json" },
+        status: 200,
+      });
   } catch (error) {
     return NextResponse.json({ message: error.message }, { status: 500 });
   }
