@@ -1,15 +1,15 @@
 import readData from "./readData";
 import writeData from "./writeData";
 
-const createProduct = async ({title, description, productPrice, image, category}) => {
+const createProduct = async ({title, description, price, image, category}) => {
   if ((!title, !description, !image, !category))
     throw new Error("title, description, image and category are mandatory!");
-  const price = productPrice ? productPrice : 0; 
+  const ifPrice = price ? price : 0; 
   try {
     const data = await readData();
     const nextSafeId = data.length + 1;
 
-    const newObj = { id: nextSafeId, title, description, category, price, image };
+    const newObj = { id: nextSafeId, title, description, category, price: ifPrice, image };
 
     const modifiedArray = [newObj, ...data];
 
