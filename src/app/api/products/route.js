@@ -6,28 +6,29 @@ import deleteProduct from "@/lib/utils/deleteProduct";
 import validator from "@/lib/utils/validator";
 
 export async function GET(req) {
-  const searchParams = req.nextUrl.searchParams;
-  const param = searchParams.get("category");
+  try {
+    const searchParams = req.nextUrl.searchParams;
+    const param = searchParams.get("category");
 
-  const products = await getAllProductData(param);
+    const products = await getAllProductData(param);
 
-  return NextResponse.json(products, {
-    headers: { "Content-Type": "application/json" },
-    status: 200,
-  });
+    return NextResponse.json(products, {
+      headers: { "Content-Type": "application/json" },
+      status: 200,
+    });
+  } catch (error) {
+    return NextResponse.json({ message: error.message }, { status: 500 });
+  }
 }
 
 export async function POST(req) {
   try {
     const newProductData = await req.json();
-
-    validator({ ...newProductData });
-
-    const result = await createProduct({ ...newProductData });
+    validator(newProductData);
+    const result = await createProduct(newProductData);
 
     return NextResponse.json(result, { status: 201 });
   } catch (error) {
-    console.log(error);
     return NextResponse.json({ message: error.message }, { status: 400 });
   }
 }
@@ -47,7 +48,6 @@ export async function DELETE(req) {
 export async function PUT(req) {
   try {
     const { id, title, description, category, price, image } = await req.json();
-    validator({ title, description, category, price, image });
 
     const result = await editProduct(id, {
       title,
