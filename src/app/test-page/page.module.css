@@ -12,6 +12,7 @@
     min-width: 50px;
     max-width: 60px;
     width: 30em;
+    animation: slide 1s ease;
   }
 
   button:hover {
@@ -22,5 +23,14 @@
 
   h2 {
     font-size: 4rem;
+  }
+}
+/* Custom Chusti animation */
+@keyframes slide {
+  0% {
+    transform: translateX(100vw) rotate(360deg);
+  }
+  100% {
+    transform: translateX(0) rotate(0deg);
   }
 }
