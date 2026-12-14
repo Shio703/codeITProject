@@ -12,9 +12,10 @@ const ProductPage = async ({ params, searchParams }) => {
   // http://localhost:3000/api/products?category=${category}
 
   // სერვერის მხარეს fetching:
-  const products = await fetch(`https://code-it-project.vercel.app/api/products?category=${category}`);
+  const products = await fetch(`${process.env.API_BASE_URL}/api/products?category=${category}`);
   const parsedData = await products.json();
-
+  
+  if(!products.ok) throw new Error(parsedData.message);
   // console.log(parsedData[0]);
 
   //client-ის მხარის fetching:
